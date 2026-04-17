@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FANTAPROF</title>
+
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+h1{font-size:40px;}
+table{
+margin:auto;
+border-collapse:collapse;
+width:90%;
+max-width:700px;
+}
+th,td{
+padding:12px;
+border-bottom:1px solid #444;
+}
+th{background:#222;}
+</style>
+
+</head>
+
+<body>
+
+<h1>🏫 FANTAPROF</h1>
+
+<table id="classifica">
+<tr>
+<th>Pos</th>
+<th>Professore</th>
+<th>Punti</th>
+</tr>
+</table>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBTPpzsUGLECs-z1CJKWvqiPxXIS66BzAw",
+authDomain: "fantaprof-14e34.firebaseapp.com",
+databaseURL: "https://fantaprof-14e34-default-rtdb.firebaseio.com",
+projectId: "fantaprof-14e34",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const classifica = document.getElementById("classifica");
+
+onValue(ref(db,"professori"), snapshot => {
+
+classifica.innerHTML = `
+<tr>
+<th>Pos</th>
+<th>Professore</th>
+<th>Punti</th>
+</tr>
+`;
+
+let data = snapshot.val() || {}
+let lista = Object.entries(data)
+
+lista.sort((a,b)=> b[1]-a[1])
+
+lista.forEach((p,index)=>{
+
+let riga=document.createElement("tr")
+
+riga.innerHTML = `
+<td>${index+1}</td>
+<td>${p[0]}</td>
+<td>${p[1]}</td>
+`
+
+classifica.appendChild(riga)
+
+})
+
+})
+
+</script>
+
+</body>
+</html>
